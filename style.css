@@ -1,0 +1,338 @@
+
+/* การตั้งค่าพื้นฐาน (General Setup) */
+:root {
+    --primary-green: #0a4d33; /* เขียวเข้มพรีเมียม */
+    --accent-green: #00bf71;  /* เขียวสดสำหรับเน้น */
+    --accent-gold: #d4af37;   /* ทองสำหรับระดับสมาชิก */
+    --bg-light: #f4f7f6;     /* พื้นหลังแอปขาวสะอาด */
+    --text-dark: #333333;     /* ตัวอักษรหลัก */
+    --text-light: #888888;    /* ตัวอักษรรอง */
+    --card-gradient: linear-gradient(135deg, #0a4d33 0%, #00a651 100%); /* ไล่สีบัตร */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif; /* ใช้ Font ที่ดูเป็นมืออาชีพ */
+}
+
+body {
+    background-color: var(--primary-green); /* พื้นหลังรอบนอกเขียวเข้มเพื่อเน้นตัวแอป */
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--bg-light);
+    min-height: 100vh;
+    padding: 16px;
+    padding-bottom: 80px; /* เผื่อที่ให้ Bottom Nav */
+    border-radius: 24px; /* มุมโค้งมนเหมือนแอปพรีเมียม */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* เงารอบแอป */
+}
+
+/* ส่วนหัว (App Header) */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.profile-welcome span {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.profile-welcome h3 {
+    font-weight: 600;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    position: relative;
+    color: var(--text-dark);
+}
+
+.notif-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    background-color: red;
+    border-radius: 50%;
+}
+
+/* บัตรสมาชิก (Member Card) */
+.member-card {
+    background: var(--card-gradient);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden; /* กักเก็บเอฟเฟกต์แก้วไว้ข้างใน */
+    box-shadow: 0 8px 16px rgba(10, 77, 51, 0.2);
+    margin-bottom: 20px;
+}
+
+.card-glass-effect {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.05); /* เอฟเฟกต์แก้วบางๆ */
+    border-radius: 16px;
+}
+
+.card-logo img {
+    height: 40px;
+}
+
+.card-details {
+    margin-top: 16px;
+}
+
+.card-title {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.card-member-id {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.card-status {
+    margin-top: 16px;
+    text-align: right;
+}
+
+.status-label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.status-value {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.gold-text {
+    color: var(--accent-gold); /* เน้นระดับสมาชิกเป็นสีทอง */
+}
+
+/* ปุ่มหลัก QR Code */
+.main-qr-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    border: none;
+    background-color: white;
+    color: var(--primary-green);
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: background-color 0.2s; /* เพื่อให้นุ่มนวลตอนกด */
+}
+
+.main-qr-btn:active {
+    background-color: #f0f0f0; /* กดแล้วสีเปลี่ยนเล็กน้อย */
+}
+
+/* คะแนนสะสม (Loyalty Points) */
+.points-panel {
+    background-color: white;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.points-summary {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.current-points {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-green);
+}
+
+.points-label {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.points-bar-container {
+    background-color: #e0e0e0;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.points-bar-progress {
+    background-color: var(--accent-green);
+    height: 100%;
+    border-radius: 4px;
+}
+
+.points-goal-text {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+.quick-links {
+    display: grid;              /* เปลี่ยนจาก flex เป็น grid เพื่อควบคุมเป็นตาราง */
+    grid-template-columns: 1fr 1fr; /* แบ่งคอลัมน์ออกเป็น 2 ส่วนเท่าๆ กัน (1 Fraction) */
+    gap: 12px;                  /* เว้นระยะห่างระหว่างปุ่มทั้งแนวตั้งและแนวนอน */
+    margin-bottom: 24px;        /* เว้นระยะด้านล่างก่อนถึงส่วนถัดไป */
+}
+.link-item {
+    background-color: white;    /* พื้นหลังปุ่มขาวสะอาด */
+    border: none;
+    padding: 16px;
+    border-radius: 16px;        /* มุมโค้งมนระดับพรีเมียม */
+    display: flex;
+    flex-direction: column;     /* จัดไอคอนไว้บน ข้อความไว้ล่าง */
+    align-items: center;        /* จัดให้อยู่กึ่งกลางแนวขวาง */
+    justify-content: center;    /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+    gap: 8px;                   /* ระยะห่างระหว่างไอคอนกับข้อความ */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* เงาจางๆ แบบนุ่มนวล */
+    cursor: pointer;
+    transition: all 0.2s ease;  /* เพิ่มความนุ่มนวลตอนโต้ตอบ */
+}
+
+/* เอฟเฟกต์ตอนกด (Feedback) */
+.link-item:active {
+    transform: scale(0.95);      /* กดแล้วปุ่มยุบตัวเล็กน้อย ดูเหมือนแอปจริงๆ */
+    background-color: #f9f9f9;
+}
+
+.link-item .icon {
+    font-size: 24px;            /* ขนาดไอคอนให้เด่นชัด */
+}
+
+.link-item p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.link-item:active {
+    transform: scale(0.98); /* กดแล้วยุบตัวเล็กน้อย */
+}
+
+/* แบนเนอร์โปรโมชั่น */
+.promo-banner img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+/* แถบเมนูด้านล่าง (Bottom Navigation) */
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    
+    /* 1. เพิ่ม 2 บรรทัดนี้เพื่อจัดให้อยู่กึ่งกลางหน้าจอเสมอ */
+    left: 50%;
+    transform: translateX(-50%); 
+    
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid #e0e0e0;
+    
+    /* 2. เพิ่ม 2 บรรทัดนี้เพื่อลบมุมฉาก ให้โค้งรับกับกล่องหลักพอดี */
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    
+    /* 3. เพิ่ม z-index เผื่อไว้กันโดนรูปภาพหรือส่วนอื่นทับ */
+    z-index: 100;
+}
+.nav-icon, .nav-logo {
+    flex: 1;              /* บังคับให้ทุกช่อง (ทั้ง 5 ช่อง) กว้างเท่ากันเป๊ะ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* จัดไอคอนให้อยู่กลางช่อง */
+    text-align: center;   /* จัดตัวหนังสือให้อยู่กลางช่อง */
+    min-width: 0;         /* ป้องกันตัวหนังสือยาวเกินจนดันช่องพัง */
+}
+
+.nav-icon span {
+    font-size: 11px;      /* แนะนำให้ลดขนาดฟอนต์ลงนิดนึงเพื่อให้คำว่า "ของรางวัล" ไม่เบียดเพื่อน */
+    white-space: nowrap;  /* บังคับไม่ให้ตัวหนังสือตัดบรรทัด */
+}
+.nav-icon {
+    /* ...โค้ดเดิมของคุณ... */
+    cursor: pointer; /* ทำให้เป็นรูปมือเวลาเอาเมาส์ไปชี้ */
+    
+    /* เพิ่มลูกเล่นเพื่อให้ดูระดับโลกมากขึ้น */
+    user-select: none; /* ป้องกันการคลุมแถบสีข้อความเวลาเผลอกดรัวๆ */
+    transition: all 0.2s ease; /* ทำให้การโต้ตอบดูนุ่มนวล */
+}
+
+/* เอฟเฟกต์ตอนกด (Feedback) */
+.nav-icon:active {
+    transform: scale(0.9); /* ยุบตัวลงเล็กน้อยเวลาคลิก */
+    opacity: 0.7; /* จางลงเล็กน้อย */
+}
+
+/* แถม: เอฟเฟกต์ตอนเอาเมาส์วาง (Hover) สำหรับเปิดในคอม */
+.nav-icon:hover {
+    color: var(--primary-green); /* เปลี่ยนสีเล็กน้อยให้รู้ว่าโฟกัสอยู่ */
+}
+.card-logo img {
+    height: 40px; /* รักษาขนาดเดิม */
+    
+    /* 1. เปลี่ยนภาพเป็นสีดำ-ขาวก่อน (Desaturate) */
+    filter: grayscale(100%); 
+    
+    /* 2. กลับสีจากดำเป็นขาว (Invert) และปรับความสว่าง */
+    filter: invert(100%) brightness(150%);
+    
+    /* หมายเหตุ: สองบรรทัดนี้สามารถเขียนรวมกันได้ */
+    /* filter: grayscale(100%) invert(100%) brightness(150%); */
+}
+/* สีพื้นฐานของเมนูทุกหน้า */
+.nav-icon { color: #666; }
+
+/* เฉพาะหน้าที่เป็น home-page ให้ไอคอนเป็นสีฟ้า */
+.home-page .nav-icon.active {
+    color: #007bff;
+}
+
+/* เฉพาะหน้าที่เป็น rewards-page ให้ไอคอนเป็นสีทอง */
+.rewards-page .nav-icon.active {
+    color: #FFD700;
+}
+
